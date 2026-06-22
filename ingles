@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Exercises - Present Simple Passive Voice</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f4f3ef;
+    margin: 0;
+    padding: 0;
+    color: #1c1c1a;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  .banner {
+    background: linear-gradient(135deg, #6a4cf0, #8b6cf2);
+    color: #fff;
+    padding: 40px 30px;
+    margin-bottom: 20px;
+  }
+  .banner p.tag {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+    margin: 0 0 6px;
+    opacity: 0.9;
+  }
+  .banner h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .banner p.sub {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid #e0ddd4;
+    margin-bottom: 20px;
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 14px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6a6a66;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+  }
+  .tab.active {
+    color: #5639d6;
+    border-bottom-color: #5639d6;
+    background: #ece9fb;
+  }
+  .info-box {
+    background: #ece9fb;
+    border-left: 4px solid #6a4cf0;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+  }
+  .info-box p.title {
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5639d6;
+    margin: 0 0 4px;
+    letter-spacing: 0.03em;
+  }
+  .info-box p.desc {
+    margin: 0;
+    font-size: 14px;
+    color: #4a4a46;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e0ddd4;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #5639d6;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-head p {
+    margin: 3px 0 0;
+    font-style: italic;
+    font-size: 15px;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #d8d5cc;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-color: #6a4cf0;
+    box-shadow: 0 0 0 2px rgba(106,76,240,0.15);
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+  }
+  button {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #d8d5cc;
+    background: #fff;
+    color: #1c1c1a;
+  }
+  button.check {
+    background: #5639d6;
+    color: #fff;
+    border: none;
+  }
+  button.check:hover { background: #4a2cc0; }
+  button.hint:hover { background: #f4f3ef; }
+  .feedback {
+    font-size: 13px;
+    margin-top: 10px;
+    display: none;
+  }
+  .feedback.correct { color: #1f7a3d; display: block; }
+  .feedback.incorrect { color: #c0392b; display: block; }
+  .feedback.hintshow { color: #6a6a66; display: block; }
+  .final-btn {
+    margin-top: 10px;
+    background: #1c1c1a;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+  .final-btn:hover { background: #333; }
+  #finalResult {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <p class="tag">11th grade english</p>
+  <h1>Grammar exercises</h1>
+  <p class="sub">Present simple passive voice — 30 sentences</p>
+</div>
+
+<div class="container">
+  <div class="tabs">
+    <div class="tab active">Present Simple Passive</div>
+    <div class="tab">Passive Voice</div>
+    <div class="tab">Simple Present</div>
+  </div>
+
+  <div class="info-box">
+    <p class="title">Present simple passive</p>
+    <p class="desc">Rewrite using PRESENT PASSIVE (is/are + past participle)</p>
+  </div>
+
+  <div id="exercise"></div>
+
+  <button class="final-btn" id="finalBtn">Check all answers</button>
+  <div id="finalResult"></div>
+</div>
+
+<script>
+const items = [
+  { sentence: "The company tests the products.", answer: "The products are tested by the company.", hint: "Subject: the products (plural). Verb: are tested." },
+  { sentence: "Engineers develop the software.", answer: "The software is developed by engineers.", hint: "Subject: the software. Verb: is developed." },
+  { sentence: "The teacher corrects the exams.", answer: "The exams are corrected by the teacher.", hint: "Subject: the exams (plural). Verb: are corrected." },
+  { sentence: "They use technology in factories.", answer: "Technology is used in factories.", hint: "Subject: technology (uncountable). Verb: is used." },
+  { sentence: "The chef cooks the meal every day.", answer: "The meal is cooked by the chef every day.", hint: "Subject: the meal. Verb: is cooked." },
+  { sentence: "The bank approves the loans.", answer: "The loans are approved by the bank.", hint: "Subject: the loans (plural). Verb: are approved." },
+  { sentence: "Workers clean the office every morning.", answer: "The office is cleaned by workers every morning.", hint: "Subject: the office. Verb: is cleaned." },
+  { sentence: "The school organizes the event.", answer: "The event is organized by the school.", hint: "Subject: the event. Verb: is organized." },
+  { sentence: "The committee reviews the applications.", answer: "The applications are reviewed by the committee.", hint: "Subject: the applications (plural). Verb: are reviewed." },
+  { sentence: "Farmers grow rice in this region.", answer: "Rice is grown by farmers in this region.", hint: "Subject: rice (uncountable). Verb: is grown." },
+  { sentence: "The manager checks the reports.", answer: "The reports are checked by the manager.", hint: "Subject: the reports (plural). Verb: are checked." },
+  { sentence: "The factory produces thousands of cars.", answer: "Thousands of cars are produced by the factory.", hint: "Subject: thousands of cars (plural). Verb: are produced." },
+  { sentence: "The nurse takes care of the patients.", answer: "The patients are taken care of by the nurse.", hint: "Phrasal verb stays together: are taken care of." },
+  { sentence: "The editor publishes the magazine monthly.", answer: "The magazine is published monthly by the editor.", hint: "Subject: the magazine. Verb: is published." },
+  { sentence: "Students submit their assignments online.", answer: "Assignments are submitted online by students.", hint: "Subject: assignments (plural). Verb: are submitted." },
+  { sentence: "The store sells fresh vegetables.", answer: "Fresh vegetables are sold by the store.", hint: "Subject: fresh vegetables (plural). Verb: are sold." },
+  { sentence: "The government collects taxes every year.", answer: "Taxes are collected every year by the government.", hint: "Subject: taxes (plural). Verb: are collected." },
+  { sentence: "The hospital treats hundreds of patients.", answer: "Hundreds of patients are treated by the hospital.", hint: "Subject: hundreds of patients (plural). Verb: are treated." },
+  { sentence: "The company exports its products worldwide.", answer: "The products are exported worldwide by the company.", hint: "Subject: the products. Verb: are exported." },
+  { sentence: "The librarian organizes the books by genre.", answer: "The books are organized by genre by the librarian.", hint: "Subject: the books (plural). Verb: are organized." },
+  { sentence: "The team analyzes the data carefully.", answer: "The data is analyzed carefully by the team.", hint: "Subject: the data. Verb: is analyzed." },
+  { sentence: "The airline cancels flights during storms.", answer: "Flights are cancelled during storms by the airline.", hint: "Subject: flights (plural). Verb: are cancelled." },
+  { sentence: "The designer creates the logo.", answer: "The logo is created by the designer.", hint: "Subject: the logo. Verb: is created." },
+  { sentence: "The university awards scholarships every year.", answer: "Scholarships are awarded every year by the university.", hint: "Subject: scholarships (plural). Verb: are awarded." },
+  { sentence: "The chef prepares fresh bread daily.", answer: "Fresh bread is prepared daily by the chef.", hint: "'Bread' is uncountable, so use 'is'." },
+  { sentence: "The police patrol the streets at night.", answer: "The streets are patrolled at night by the police.", hint: "Subject: the streets (plural). Verb: are patrolled." },
+  { sentence: "The technician installs the software.", answer: "The software is installed by the technician.", hint: "Subject: the software. Verb: is installed." },
+  { sentence: "The company recycles all its waste.", answer: "All the waste is recycled by the company.", hint: "Subject: all the waste (uncountable). Verb: is recycled." },
+  { sentence: "The teachers grade the tests every week.", answer: "The tests are graded every week by the teachers.", hint: "Subject: the tests (plural). Verb: are graded." },
+  { sentence: "The museum displays ancient artifacts.", answer: "Ancient artifacts are displayed by the museum.", hint: "Subject: ancient artifacts (plural). Verb: are displayed." }
+];
+
+function normalize(s) {
+  return s.trim().toLowerCase().replace(/[.,!]/g, '').replace(/\s+/g, ' ');
+}
+
+const exerciseDiv = document.getElementById('exercise');
+
+items.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const head = document.createElement('div');
+  head.className = 'card-head';
+
+  const num = document.createElement('div');
+  num.className = 'num';
+  num.textContent = i + 1;
+  head.appendChild(num);
+
+  const sent = document.createElement('p');
+  sent.textContent = item.sentence;
+  head.appendChild(sent);
+
+  card.appendChild(head);
+
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.placeholder = 'Write your answer here...';
+  input.id = 'input' + i;
+  card.appendChild(input);
+
+  const btnRow = document.createElement('div');
+  btnRow.className = 'btn-row';
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'check';
+  checkBtn.textContent = 'Check';
+
+  const hintBtn = document.createElement('button');
+  hintBtn.className = 'hint';
+  hintBtn.textContent = 'Hint';
+
+  btnRow.appendChild(checkBtn);
+  btnRow.appendChild(hintBtn);
+  card.appendChild(btnRow);
+
+  const fb = document.createElement('p');
+  fb.className = 'feedback';
+  fb.id = 'fb' + i;
+  card.appendChild(fb);
+
+  checkBtn.onclick = () => {
+    fb.className = 'feedback';
+    if (normalize(input.value) === normalize(item.answer)) {
+      fb.classList.add('correct');
+      fb.textContent = 'Correct';
+    } else {
+      fb.classList.add('incorrect');
+      fb.textContent = 'Not quite. Correct answer: ' + item.answer;
+    }
+  };
+
+  hintBtn.onclick = () => {
+    fb.className = 'feedback hintshow';
+    fb.textContent = item.hint;
+  };
+
+  exerciseDiv.appendChild(card);
+});
+
+document.getElementById('finalBtn').onclick = () => {
+  let score = 0;
+  items.forEach((item, i) => {
+    const val = document.getElementById('input' + i).value;
+    if (normalize(val) === normalize(item.answer)) score++;
+  });
+  document.getElementById('finalResult').textContent = 'Score: ' + score + ' / ' + items.length;
+};
+</script>
+</body>
+</html>
